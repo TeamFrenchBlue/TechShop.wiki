@@ -37,11 +37,29 @@ There will be a shopping cart and a different use case describing it. The shoppi
 
 _**2.2.3. Use Case 3 (Item filter)**_   
 Since items list in category is raw, only ordered by date, the customer should be able to filter the items in that category to find that particular items that fit ones needs. Thus there should be drop down which indicates the available trades in this category and a pricing filter (from-to). **The filters should stack.** Once the customer chooses a trade, the products are filtered by this trade and a new drop down appears where one can select the available models by this trade in this category. Once one chooses a model, the items are filtered by trade and model. 
- 
 
+_**2.2.4. Use Case 4 (Shopping cart)**_
+The shopping cart should be accessed from the header menu. It consist of all items that has clicked [+] button. Once an item is added into the shopping cart, it **stays there with the price taken in the time of adding**. For instance, an active promotion might end inbetween the adding to cart and checking out the cart, but the item is bought with the active promotion. The grid view in the shopping cart follows the standards from the category list view. **Photo - information - price [-]**. Clicking on [-] will remove the item from the cart. Removing form cart should require a confirmation, since the customer might accidentally remove a promoted item. There should be a **checkout button** both on the top and on the bottom. Clicking it **orders the items** in the cart and clears it. **If the customer does not checkout its cart for more than one hour, it should be cleared automatically.**
 
+### 3. Technical Requirement Specification ###  
+_**3.1. Use Case 1 (Initial access) [GET /]**_   
+Accessing "/" returns information about categories and optionally logged user if headers with session token are sent. The client consumes names for rendering and IDs for later access.
 
+_**3.2. Use Case 2 (Category) [GET /categories/{id}]**_   
+Accessing "/categories/{id}" returns available trades and available items as separated key objects. Trades are ordered alphabetically, items - by date of publishing DESC. Optional parameters for items per page and particular page should implement pagination of the returned resultset. Optional parameters for model ID and price range should implement filtering.
 
+_**3.3. Use Case 3 (Trades, Models) [GET /trades/{id}]**_   
+Accessing "/trades/{id}" returns trade metainformation along with its available models.
 
+_**3.4. Use Case 4 (Add to cart) [POST /cart/]**_   
+POSTing to "/cart/" with a body consisting of the product metainformaion, should add this product to the shopping cart.
 
+_**3.5. Use Case 4 (Remove from cart) [DELETE /cart/{id|productId}]**_
+There are two ways for remove an item from cart. From the global product grid view, where we do not have information about the cart and from the cart itself. If an item is removed from the global grid, a **productId** argument is sent along with the authentication headers. A validation whether this user has this product in the cart is performed, and if it's validated - the FirstOrDefault is removed.  
+On the other hand, if **id** argument is provided, an authentication validation is performed and a single entry is deleted by id.
 
+_**3.6. Use Case 6 (Clearing the cart)**_   
+This is not part of the public API. A background job should scan if the currently logged user has expired shopping cart e.g. items that stay there for more than an hour and clear it. The job could be triggered upon refresh by the main controller.
+
+_**3.7. Use Case 7 (Checkout the cart) [POST /orders/]**_   
+The GUID for the current transaction is inserted into orders, the quantities are removed from the availabilities and the status in the cart is changed to the next in the cart workflow. A validation for quantities and GUID<->user relation in cart should be performed.

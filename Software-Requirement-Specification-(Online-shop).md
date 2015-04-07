@@ -41,7 +41,7 @@ Since items list in category is raw, only ordered by date, the customer should b
 _**2.2.4. Use Case 4 (Shopping cart)**_
 The shopping cart should be accessed from the header menu. It consist of all items that has clicked [+] button. Once an item is added into the shopping cart, it **stays there with the price taken in the time of adding**. For instance, an active promotion might end inbetween the adding to cart and checking out the cart, but the item is bought with the active promotion. The grid view in the shopping cart follows the standards from the category list view. **Photo - information - price [-]**. Clicking on [-] will remove the item from the cart. Removing form cart should require a confirmation, since the customer might accidentally remove a promoted item. There should be a **checkout button** both on the top and on the bottom. Clicking it **orders the items** in the cart and clears it. **If the customer does not checkout its cart for more than one hour, it should be cleared automatically.**
 
-### 3. Technical Requirement Specification ###  
+### 3. Technical Requirement Specification ###
 _**3.1. Use Case 1 (Initial access) [GET /]**_   
 Accessing "/" returns information about categories and optionally logged user if headers with session token are sent. The client consumes names for rendering and IDs for later access.
 

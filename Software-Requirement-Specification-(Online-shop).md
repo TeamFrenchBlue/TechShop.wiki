@@ -43,10 +43,9 @@ The shopping cart should be accessed from the header menu. It consist of all ite
 
 _**2.2.5. Use Case 5 (Administration)**_   
 Since the project is divided in two parts, thus an administration panel is required for the editor's purpose. The administration panel consist of the basic CRUD operations regarding the backend data, which are products and their respective metadata - categories, models and trades.   
-_**2.2.5.1. Use case 5.1. (Add product wizard)_**    
+_**2.2.5.1. Use case 5.1. (Add product wizard)**_     
 A product can be added to existing model, which is related to existing trade, which is in an existing category. Once the editor clicks "Add product", a category drop down appears and a button "Add category". The editor can choose from existing category or creating new category. After selecting the category (either the newly created, or the existing one), a drop down with the existing trades appear and a button "Add trade". The logic is the same as above. After choosing a trade, a Model drop down following the same logic appears. After a model is chosen, the editor is provided the opportunity to set price for this product, description and Image URL. Then a button "Add product" appears and could be clicked in order to add the product with its metadata.    
-
-_**2.2.5.2. Use Case 5.2. (Edit product)_**   
+_**2.2.5.2. Use Case 5.2. (Edit product)**_    
 A product can be edited from the normal screen. If the user is administrator, an additional button after the [+] [-] buttons for editing this product appears. Once it's clicked, fields for editing the Description, Image URL and Price appear and a drop down with the model, trade and category. If the category is changed, the trade and model drop downs are cleared, so the editor should provide trade in this category, then a model in this trade.
 
 ### 3. Technical Requirement Specification ###

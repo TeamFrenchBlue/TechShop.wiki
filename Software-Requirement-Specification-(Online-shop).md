@@ -41,6 +41,14 @@ Since items list in category is raw, only ordered by date, the customer should b
 _**2.2.4. Use Case 4 (Shopping cart)**_
 The shopping cart should be accessed from the header menu. It consist of all items that has clicked [+] button. Once an item is added into the shopping cart, it **stays there with the price taken in the time of adding**. For instance, an active promotion might end inbetween the adding to cart and checking out the cart, but the item is bought with the active promotion. The grid view in the shopping cart follows the standards from the category list view. **Photo - information - price [-]**. Clicking on [-] will remove the item from the cart. Removing form cart should require a confirmation, since the customer might accidentally remove a promoted item. There should be a **checkout button** both on the top and on the bottom. Clicking it **orders the items** in the cart and clears it. **If the customer does not checkout its cart for more than one hour, it should be cleared automatically.**
 
+_**2.2.5. Use Case 5 (Administration)**_   
+Since the project is divided in two parts, thus an administration panel is required for the editor's purpose. The administration panel consist of the basic CRUD operations regarding the backend data, which are products and their respective metadata - categories, models and trades.   
+_**2.2.5.1. Use case 5.1. (Add product wizard)_**    
+A product can be added to existing model, which is related to existing trade, which is in an existing category. Once the editor clicks "Add product", a category drop down appears and a button "Add category". The editor can choose from existing category or creating new category. After selecting the category (either the newly created, or the existing one), a drop down with the existing trades appear and a button "Add trade". The logic is the same as above. After choosing a trade, a Model drop down following the same logic appears. After a model is chosen, the editor is provided the opportunity to set price for this product, description and Image URL. Then a button "Add product" appears and could be clicked in order to add the product with its metadata.    
+
+_**2.2.5.2. Use Case 5.2. (Edit product)_**   
+A product can be edited from the normal screen. If the user is administrator, an additional button after the [+] [-] buttons for editing this product appears. Once it's clicked, fields for editing the Description, Image URL and Price appear and a drop down with the model, trade and category. If the category is changed, the trade and model drop downs are cleared, so the editor should provide trade in this category, then a model in this trade.
+
 ### 3. Technical Requirement Specification ###
 _**3.1. Use Case 1 (Initial access) [GET /]**_   
 Accessing "/" returns information about categories and optionally logged user if headers with session token are sent. The client consumes names for rendering and IDs for later access.
